@@ -384,6 +384,53 @@ Aprende la teoría del color de forma dinamica
     transform:translateX(-50%);
   }
   .mix-def{ font-size:0.9rem; opacity:0.75; margin-top:0.3rem; max-width:56ch; }
+
+  /* ---------- RYB SECTION ---------- */
+  #ryb{ background:var(--void); }
+  .primary-systems{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;
+    margin-bottom:3rem;
+  }
+  @media (max-width:820px){ .primary-systems{ grid-template-columns:1fr; } }
+  .system-card{
+    border:1px solid var(--line-dark); border-radius:14px; padding:1.4rem;
+  }
+  .system-card h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; opacity:0.6; margin-bottom:0.9rem;
+  }
+  .system-dots{ display:flex; gap:0.6rem; margin-bottom:0.8rem; }
+  .system-dots span{ width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); }
+  .system-card p{ font-size:0.85rem; opacity:0.75; }
+
+  #rybReadout{ position:absolute; }
+
+  /* ---------- WARM / COOL ---------- */
+  #warmcool{ background:var(--void-2); }
+  .wc-layout{ display:grid; grid-template-columns:auto 1fr; gap:4rem; align-items:center; }
+  @media (max-width:900px){ .wc-layout{ grid-template-columns:1fr; justify-items:center; } }
+  .wc-wheel{
+    position:relative; width:min(280px,70vw); aspect-ratio:1/1; border-radius:50%;
+    background:conic-gradient(from 0deg,
+      #E4572E 0deg, #E4572E 75deg,
+      #2E7CFF 75deg, #2E7CFF 255deg,
+      #E4572E 255deg, #E4572E 360deg);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+  }
+  .wc-marker{
+    position:absolute; width:22px; height:22px; border-radius:50%;
+    transform:translate(-50%,-50%); border:3px solid #fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.4);
+  }
+  .wc-label{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:var(--void-2); border-radius:50%; width:44%; height:44%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+  }
+  .wc-label .tag-word{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem; }
+  .wc-label .hex{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; opacity:0.7; margin-top:0.3rem; }
+  .wc-note{ margin-top:1.6rem; font-size:0.92rem; opacity:0.78; max-width:52ch; }
 </style>
 </head>
 <body>
@@ -417,6 +464,8 @@ Aprende la teoría del color de forma dinamica
   <a href="#wheel">Círculo</a>
   <a href="#hsl">Matiz·Sat·Lum</a>
   <a href="#mixes">Tinte·Tono·Sombra</a>
+  <a href="#ryb">RYB</a>
+  <a href="#warmcool">Cálidos·Fríos</a>
 </nav>
 
 <section id="rgb">
@@ -652,7 +701,98 @@ Aprende la teoría del color de forma dinamica
   </div>
 </section>
 
-<footer>Teoría del color — RGB (luz aditiva) &amp; CMYK (tinta sustractiva) &amp; HSL (matiz, saturación, luminosidad)</footer>
+<section id="ryb">
+  <div class="section-intro">
+    <span class="eyebrow">08 — El círculo del pintor</span>
+    <h2>RYB: rojo, amarillo y azul</h2>
+    <p>Antes de que existieran pantallas o imprentas industriales, ya había pintores mezclando pigmentos en una paleta. Esa tradición —la que se enseña en la primaria como "los tres colores primarios"— no usa cian y magenta sino <b>rojo, amarillo y azul</b>. No es un modelo óptico como RGB ni un estándar de imprenta como CMYK: es un modelo pedagógico, heredado de siglos de práctica pictórica, y no tiene una fórmula física exacta detrás. Por eso el mezclador de abajo es una <em>aproximación</em> —basada en cómo se comportan los pigmentos reales— y no una conversión matemática precisa como las anteriores.</p>
+  </div>
+
+  <div class="primary-systems">
+    <div class="system-card">
+      <h4>RGB · luz</h4>
+      <div class="system-dots">
+        <span style="background:var(--r)"></span>
+        <span style="background:var(--g)"></span>
+        <span style="background:var(--b)"></span>
+      </div>
+      <p>Rojo, verde, azul. Primarios ópticos: la luz que el ojo humano detecta mejor.</p>
+    </div>
+    <div class="system-card">
+      <h4>CMY(K) · tinta industrial</h4>
+      <div class="system-dots">
+        <span style="background:var(--c)"></span>
+        <span style="background:var(--m)"></span>
+        <span style="background:var(--y)"></span>
+      </div>
+      <p>Cian, magenta, amarillo. Primarios de imprenta: absorben con precisión un tercio del espectro cada uno.</p>
+    </div>
+    <div class="system-card">
+      <h4>RYB · pigmento tradicional</h4>
+      <div class="system-dots">
+        <span style="background:#E8342A"></span>
+        <span style="background:#F2D027"></span>
+        <span style="background:#2A4FA8"></span>
+      </div>
+      <p>Rojo, amarillo, azul. Primarios de taller: los que se enseñan en arte, sin base óptica exacta.</p>
+    </div>
+  </div>
+
+  <div class="mixer">
+    <div class="swatch-stage" id="rybStage" style="background:#fff;">
+      <div class="readout mono" id="rybReadout">#FFFFFF</div>
+    </div>
+    <div class="controls">
+      <div class="row">
+        <label><span>Rojo</span><span id="ry_rVal">0%</span></label>
+        <input type="range" id="ry_r" min="0" max="100" value="0">
+      </div>
+      <div class="row">
+        <label><span>Amarillo</span><span id="ry_yVal">0%</span></label>
+        <input type="range" id="ry_y" min="0" max="100" value="0">
+      </div>
+      <div class="row">
+        <label><span>Azul</span><span id="ry_bVal">0%</span></label>
+        <input type="range" id="ry_b" min="0" max="100" value="0">
+      </div>
+    </div>
+  </div>
+
+  <div class="fact-strip">
+    <div class="fact"><span class="num">Secundarios</span><p>Rojo + amarillo = naranja. Amarillo + azul = verde. Azul + rojo = violeta.</p></div>
+    <div class="fact"><span class="num">Por qué persiste</span><p>Es intuitivo y fácil de enseñar con pintura real, aunque el cian y el magenta mezclen colores de forma más pura y predecible.</p></div>
+    <div class="fact"><span class="num">Los tres juntos</span><p>Como en cualquier mezcla sustractiva de pigmentos, rojo + amarillo + azul en partes iguales tiende a un marrón oscuro, no a un negro puro.</p></div>
+  </div>
+</section>
+
+<section id="warmcool">
+  <div class="section-intro">
+    <span class="eyebrow">09 — Temperatura del color</span>
+    <h2>Cálidos y fríos</h2>
+    <p>Además de matiz, saturación y luminosidad, cada color tiene una temperatura percibida. La rueda se divide, aproximadamente, por el eje que va del amarillo-verde al rojo-violeta: de un lado los colores que evocan fuego y luz solar; del otro, los que evocan agua, sombra y cielo. Los bordes —verdes y violetas— son los más ambiguos: su temperatura depende del matiz exacto hacia el que se inclinen.</p>
+  </div>
+
+  <div class="wc-layout">
+    <div class="wc-wheel" id="wcWheel">
+      <div class="wc-marker" id="wcMarker"></div>
+      <div class="wc-label">
+        <span class="tag-word" id="wcTag">Cálido</span>
+        <span class="hex" id="wcHex">#FF3355</span>
+      </div>
+    </div>
+    <div>
+      <div class="controls" style="max-width:420px;">
+        <div class="row">
+          <label><span>Matiz</span><span id="wcHueVal">0°</span></label>
+          <input type="range" id="wcHue" min="0" max="359" value="0">
+        </div>
+      </div>
+      <p class="wc-note">Los cálidos tienden a "avanzar" — se sienten más cerca del ojo y dan sensación de energía. Los fríos tienden a "retroceder" — dan sensación de calma y profundidad. Es un recurso constante en pintura y diseño para crear jerarquía visual sin cambiar el tamaño de nada.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Teoría del color — RGB (luz aditiva) &amp; CMYK (tinta sustractiva) &amp; HSL (matiz, saturación, luminosidad) &amp; RYB (pigmento tradicional)</footer>
 
 <script>
   // ---- RGB mixer ----
@@ -893,6 +1033,88 @@ Aprende la teoría del color de forma dinamica
   }
   [mixHue, tintSlider, toneSlider, shadeSlider].forEach(el => el.addEventListener('input', updateMixes));
   updateMixes();
+
+  // ---- RYB paint mixer (Gossett & Chen cubic approximation) ----
+  function cubicInt(t, A, B){ const w = t*t*(3-2*t); return A + w*(B-A); }
+
+  function rybToRgb(iR, iY, iB){
+    // red channel
+    let x0 = cubicInt(iB, 1.0, 0.163);
+    let x1 = cubicInt(iB, 1.0, 0.0);
+    let x2 = cubicInt(iB, 1.0, 0.5);
+    let x3 = cubicInt(iB, 1.0, 0.2);
+    let y0 = cubicInt(iY, x0, x1);
+    let y1 = cubicInt(iY, x2, x3);
+    const r = cubicInt(iR, y0, y1);
+
+    // green channel
+    x0 = cubicInt(iB, 1.0, 0.373);
+    x1 = cubicInt(iB, 1.0, 0.66);
+    x2 = cubicInt(iB, 0.0, 0.0);
+    x3 = cubicInt(iB, 0.5, 0.094);
+    y0 = cubicInt(iY, x0, x1);
+    y1 = cubicInt(iY, x2, x3);
+    const g = cubicInt(iR, y0, y1);
+
+    // blue channel
+    x0 = cubicInt(iB, 1.0, 0.6);
+    x1 = cubicInt(iB, 0.0, 0.2);
+    x2 = cubicInt(iB, 0.0, 0.5);
+    x3 = cubicInt(iB, 0.0, 0.0);
+    y0 = cubicInt(iY, x0, x1);
+    y1 = cubicInt(iY, x2, x3);
+    const b = cubicInt(iR, y0, y1);
+
+    return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
+  }
+
+  const ry_r = document.getElementById('ry_r'), ry_y = document.getElementById('ry_y'), ry_b = document.getElementById('ry_b');
+  const ry_rVal = document.getElementById('ry_rVal'), ry_yVal = document.getElementById('ry_yVal'), ry_bVal = document.getElementById('ry_bVal');
+  const rybStage = document.getElementById('rybStage');
+  const rybReadout = document.getElementById('rybReadout');
+
+  function updateRYB(){
+    const rv = +ry_r.value, yv = +ry_y.value, bv = +ry_b.value;
+    ry_rVal.textContent = rv+'%'; ry_yVal.textContent = yv+'%'; ry_bVal.textContent = bv+'%';
+    const [R,G,B] = rybToRgb(rv/100, yv/100, bv/100);
+    const hex = '#' + [R,G,B].map(n => n.toString(16).padStart(2,'0')).join('');
+    rybStage.style.background = hex;
+    rybReadout.textContent = hex.toUpperCase();
+    rybReadout.style.background = 'rgba(0,0,0,0.55)';
+    rybReadout.style.color = '#fff';
+  }
+  [ry_r, ry_y, ry_b].forEach(el => el.addEventListener('input', updateRYB));
+  updateRYB();
+
+  // ---- Warm / cool ----
+  const wcHue = document.getElementById('wcHue');
+  const wcHueVal = document.getElementById('wcHueVal');
+  const wcWheel = document.getElementById('wcWheel');
+  const wcMarker = document.getElementById('wcMarker');
+  const wcTag = document.getElementById('wcTag');
+  const wcHex = document.getElementById('wcHex');
+
+  function isWarm(hue){
+    const h = norm(hue);
+    return !(h >= 75 && h <= 255);
+  }
+
+  function updateWarmCool(){
+    const h = +wcHue.value;
+    wcHueVal.textContent = h + '°';
+    const rad = h * Math.PI/180;
+    const radiusPct = 39;
+    const x = 50 + radiusPct*Math.sin(rad);
+    const y = 50 - radiusPct*Math.cos(rad);
+    wcMarker.style.left = x+'%';
+    wcMarker.style.top = y+'%';
+    const hex = hslToHex(h, 85, 55);
+    wcMarker.style.background = hex;
+    wcHex.textContent = hex.toUpperCase();
+    wcTag.textContent = isWarm(h) ? 'Cálido' : 'Frío';
+  }
+  wcHue.addEventListener('input', updateWarmCool);
+  updateWarmCool();
 </script>
 
 </body>
