@@ -1,6 +1,5 @@
 # azulrmoschitta.github.io
 Aprende la teoría del color de forma dinamica
-<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
